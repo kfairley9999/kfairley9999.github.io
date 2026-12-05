@@ -13,6 +13,9 @@
 .limits-list li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:2px;border-radius:2px;background:var(--muted-2)}
 .darkcard .btn{margin-right:6px}
 /* demo */
+.demo-ad{margin:0 auto 32px;max-width:360px;width:100%}
+.demo-ad video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:var(--r-xl);background:#0b0b0e;border:1px solid var(--line);box-shadow:var(--sh-2)}
+.demo-ad figcaption{margin-top:12px;font:500 14.5px/1.4 var(--sans);color:var(--muted);text-align:center}
 .demo{max-width:1040px;margin:0 auto}
 .demo-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:18px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);width:max-content;max-width:100%;margin-left:auto;margin-right:auto;box-shadow:var(--sh-1)}
 .demo-tabs button{font:600 14px/1 var(--sans);padding:10px 16px;min-height:40px;border-radius:999px;border:0;background:none;color:var(--muted);cursor:pointer}

@@ -27,19 +27,35 @@
   function tick(n){clock=new Date(clock.getTime()+n*1000)}
   function log(t){var li=document.createElement('li');li.innerHTML='<time>'+fmt(clock,true).replace(/ (AM|PM)/,'')+'</time><span></span>';li.lastChild.textContent=t;logEl.appendChild(li);logEl.scrollTop=logEl.scrollHeight}
   function field(k,v,cls){var b=root.querySelector('[data-f="'+k+'"]');if(!b)return;b.textContent=v;if(cls!==undefined)b.className='pill '+cls;b.classList.add('flash');setTimeout(function(){b.classList.remove('flash')},700)}
-  function add(cls,text,html){var d=document.createElement('div');d.className='msg '+cls;if(html)d.innerHTML=text;else d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+  function scrollChat(){
+    var run=function(){
+      var last=chat.lastElementChild;
+      var prev=chat.style.scrollBehavior;
+      chat.style.scrollBehavior='auto';
+      chat.scrollTop=chat.scrollHeight;
+      // Prefer container-nearest so only the chat pane moves, not the page.
+      if(last&&typeof last.scrollIntoView==='function'){
+        try{last.scrollIntoView({block:'end',inline:'nearest',behavior:'auto',container:'nearest'})}
+        catch(e){}
+        chat.scrollTop=chat.scrollHeight;
+      }
+      chat.style.scrollBehavior=prev;
+    };
+    requestAnimationFrame(function(){requestAnimationFrame(run)});
+  }
+  function add(cls,text,html){var d=document.createElement('div');d.className='msg '+cls;if(html)d.innerHTML=text;else d.textContent=text;chat.appendChild(d);scrollChat();return d}
   function bot(text,then,delay){
     var t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';
-    later(function(){chat.appendChild(t);chat.scrollTop=chat.scrollHeight},250);
+    later(function(){chat.appendChild(t);scrollChat()},250);
     later(function(){t.remove();tick(2);add('bot',text.replace('{n}',st.name||''));if(then)then()},delay||1100);
   }
   function me(text){tick(4);add('me',text)}
   function choices(opts,cb,go){
     typeForm.hidden=true;quick.innerHTML='';
-    opts.forEach(function(o,i){var b=document.createElement('button');b.type='button';b.textContent=o;if(go&&i===0)b.className='go';b.addEventListener('click',function(){quick.innerHTML='';me(o);cb(o,i)});quick.appendChild(b)});
+    opts.forEach(function(o,i){var b=document.createElement('button');b.type='button';b.textContent=o;if(go&&i===0)b.className='go';b.addEventListener('click',function(){quick.innerHTML='';me(o);cb(o,i)});quick.appendChild(b)});scrollChat();
   }
   function ask(ph,validate,cb){
-    quick.innerHTML='';typeForm.hidden=false;typeIn.value='';typeIn.placeholder=ph;
+    quick.innerHTML='';typeForm.hidden=false;typeIn.value='';typeIn.placeholder=ph;scrollChat();
     typeForm.onsubmit=function(e){e.preventDefault();var v=typeIn.value.trim();var err=validate(v);if(err){typeIn.setCustomValidity(err);typeIn.reportValidity();typeIn.setCustomValidity('');return}typeForm.hidden=true;me(v);cb(v)};
   }
   function slots(){
@@ -103,6 +119,13 @@
   }
   root.querySelectorAll('[data-scn]').forEach(function(b){b.addEventListener('click',function(){start(b.dataset.scn)})});
   $('[data-reset]').addEventListener('click',function(){start(s===SC.ins?'ins':'turf')});
+  if(window.ResizeObserver){
+    var ro=new ResizeObserver(function(){scrollChat()});
+    ro.observe(chat);
+    var inwrap=$('[data-inwrap]');
+    if(inwrap) ro.observe(inwrap);
+  }
+  window.addEventListener('resize',scrollChat);
   var started=false;
   function boot(){if(!started){started=true;start('turf')}}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){boot();io.disconnect()}},{threshold:.25});io.observe(root)}else boot();

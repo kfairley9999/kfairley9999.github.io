@@ -26,12 +26,14 @@
     e.textContent=m; el.setAttribute('aria-invalid',m?'true':'false'); if(m) el.setAttribute('aria-describedby',e.id); else el.removeAttribute('aria-describedby');
   }
   // Email copy to Kevin via FormSubmit (free). Sent from the browser because FormSubmit blocks Cloudflare's servers.
-  function emailCopy(data,id){
+  function emailCopy(data,id,ar){
     try{
       var test=/\bTEST\b/.test([data.name,data.company,data.message].join(' '));
       var p={_subject:(test?'TEST ':'')+'New '+data.product+' lead: '+data.name+' — '+data.company,_template:'table',_captcha:'false',_replyto:data.email,
         Product:data.product,Name:data.name,'Work email':data.email,Company:data.company,Phone:data.phone||'—',Message:data.message||'—',
         Source:[data.utm_source,data.utm_medium,data.utm_campaign].filter(Boolean).join(' / ')||'(direct)',Referrer:data.referrer||'—',Page:data.page,'Lead ID':id||'(not stored — Worker unreachable)'};
+      // Optional instant confirmation to the lead (only forms with data-autoresponse).
+      if(ar){p.email=data.email;p._autoresponse=ar}
       if(data.role) p.Role=data.role; if(data.volume) p['Certificates per month']=data.volume;
       return fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p),keepalive:true}).then(function(r){return r.ok},function(){return false});
     }catch(e){return Promise.resolve(false)}
@@ -56,7 +58,7 @@
         .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
         .then(function(res){
           if(res.ok&&res.j&&res.j.ok){
-            if(res.j.id!=='ok') emailCopy(data,res.j.id);
+            if(res.j.id!=='ok') emailCopy(data,res.j.id,form.getAttribute('data-autoresponse'));
             form.classList.add('sent');
             var okMsg=form.getAttribute('data-success')||'Kevin will email you within 1 business day.';
             form.innerHTML='<div class="fdone" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><h3>Thanks, '+(data.name.split(' ')[0].replace(/[<>&"]/g,''))+' — got it.</h3><p></p></div>';
@@ -69,7 +71,7 @@
           throw new Error((res.j&&res.j.error)||'failed');
         })
         .catch(function(){
-          if(!invalid) emailCopy(data,'');
+          if(!invalid) emailCopy(data,'',form.getAttribute('data-autoresponse'));
           btn.disabled=false; btn.innerHTML=label; st.className='fstatus err';
           st.innerHTML='We couldn’t send that just now. <a href="'+mailto(data).replace(/"/g,'&quot;')+'">Email it to Kevin instead</a> — your details are filled in.';
         });

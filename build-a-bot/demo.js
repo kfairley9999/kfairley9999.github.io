@@ -128,5 +128,10 @@
   window.addEventListener('resize',scrollChat);
   var started=false;
   function boot(){if(!started){started=true;start('turf')}}
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){boot();io.disconnect()}},{threshold:.25});io.observe(root)}else boot();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){boot();io.disconnect()}},{rootMargin:'200px 0px',threshold:0});
+    io.observe(root);
+    var r=root.getBoundingClientRect(), vh=window.innerHeight||0;
+    if(r.bottom>0 && r.top<vh+200) boot();
+  } else boot();
 })();

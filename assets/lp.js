@@ -1,11 +1,21 @@
 (function(){
   var d=document, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* reveal */
+  /* reveal: show as soon as any part is near the viewport. Tall blocks
+     (threshold > 0) can stay opacity:0 while their top is already on screen. */
   var rv=d.querySelectorAll('.rv');
+  var reveal=function(el){el.classList.add('in')};
+  var inView=function(el){
+    var r=el.getBoundingClientRect(), vh=window.innerHeight||0;
+    return r.bottom>0 && r.top<vh+80;
+  };
+  var flush=function(){rv.forEach(function(el){if(inView(el)) reveal(el)})};
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){reveal(e.target);io.unobserve(e.target)}})},{rootMargin:'80px 0px',threshold:0});
     rv.forEach(function(el){io.observe(el)});
-  } else rv.forEach(function(el){el.classList.add('in')});
+    flush();
+    window.addEventListener('hashchange',flush);
+    window.addEventListener('load',flush);
+  } else rv.forEach(reveal);
   /* hero video: autoplay muted loop only when motion is OK and visible */
   var v=d.querySelector('video[data-auto]');
   if(v&&!reduce&&'IntersectionObserver' in window){

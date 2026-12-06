@@ -13,7 +13,7 @@
 .limits-list li::before{content:"";position:absolute;left:2px;top:9px;width:12px;height:2px;border-radius:2px;background:var(--muted-2)}
 .darkcard .btn{margin-right:6px}
 /* demo */
-.demo-ad{margin:0 auto 32px;max-width:360px;width:100%}
+.demo-ad{margin:32px auto 0;max-width:360px;width:100%}
 .demo-ad video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:var(--r-xl);background:#0b0b0e;border:1px solid var(--line);box-shadow:var(--sh-2)}
 .demo-ad figcaption{margin-top:12px;font:500 14.5px/1.4 var(--sans);color:var(--muted);text-align:center}
 .demo{max-width:1040px;margin:0 auto}

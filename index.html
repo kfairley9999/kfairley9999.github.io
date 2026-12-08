@@ -117,7 +117,7 @@
             <div class="card-top"><span class="tag">Proof-gated review</span><span class="live">Live demo</span></div>
             <h3>catchpr</h3>
             <p class="sub">A Provefirst project — a PR comment only when a test proves the change</p>
-            <p class="desc">A GitHub pull-request reviewer that comments only when a generated pytest passes on the base commit and fails on the head, every time it is run, and a one-line command reproduces that result. If it cannot prove a behavior change, it stays silent. Candidates must pass on base 3/3 and fail on head 3/3; flaky tests are dropped, and deterministic assessors filter false positives. A live replay playground walks through recorded cases.</p>
+            <p class="desc">A GitHub pull-request reviewer that comments only when a generated pytest passes on the base commit and fails on the head, every time it is run, and a one-line command reproduces that result. If it cannot prove a behavior change, it stays silent. Candidates must pass on base 3/3 and fail on head 3/3; flaky tests are dropped, and deterministic assessors filter false positives. On catchbench&rsquo;s 40 recorded mock cases it catches 80% of seeded bugs with 0% false alarms on harmless diffs. 144 tests, CI on Python 3.10&ndash;3.13 (Linux and macOS). A live replay playground walks through recorded cases.</p>
             <ul class="stack" aria-label="Tech stack"><li>Python</li><li>pytest</li><li>GitHub Actions</li><li>Cloudflare Workers</li></ul>
             <div class="links">
               <a class="btn sm primary" href="catchpr/">Product page</a>
@@ -138,7 +138,7 @@
             <div class="card-top"><span class="tag">MCP server</span><span class="live">Live demo</span></div>
             <h3>LeadFlow MCP</h3>
             <p class="sub">A Provefirst project — an AI front desk for a small service business</p>
-            <p class="desc">A Model Context Protocol server that lets Claude, Cursor, or any MCP client run a shop&rsquo;s lead pipeline: 11 tools, 3 resources, and 2 prompts to capture leads, score them with a published rubric, log conversations, schedule follow-ups, and report on the pipeline. It speaks stdio and Streamable HTTP on SQLite, and runs live on Cloudflare Workers with D1 behind a bearer token. Tested like production code: 113 unit and integration tests plus 4 end-to-end tests, 99.61% line and 96.88% branch coverage, and an 82% Stryker mutation score. The live demo is a recorded walk through a fictional pipeline.</p>
+            <p class="desc">A Model Context Protocol server that lets Claude, Cursor, or any MCP client run a shop&rsquo;s lead pipeline: 11 tools, 3 resources, and 2 prompts to capture leads, score them with a published rubric, log conversations, schedule follow-ups, and report on the pipeline. It speaks stdio and Streamable HTTP on SQLite, and runs live on Cloudflare Workers with D1 behind a bearer token. Tested like production code: 119 unit and integration tests plus 4 end-to-end tests, 99.54% line and 95.75% branch coverage, and an 82% Stryker mutation score. The live demo is a recorded walk through a fictional pipeline.</p>
             <ul class="stack" aria-label="Tech stack"><li>TypeScript</li><li>MCP SDK</li><li>SQLite</li><li>Cloudflare Workers</li><li>D1</li><li>Vitest</li><li>Stryker</li></ul>
             <div class="links">
               <a class="btn sm primary" href="leadflow-mcp/">Product page</a>
@@ -237,7 +237,7 @@
           <div class="card-top"><span class="tag">Developer tools</span><span class="live">Live demo</span></div>
           <h3>mcp-doctor</h3>
           <p class="sub">Lint, convert, and handshake-test MCP client configs</p>
-          <p class="desc">MCP configs fail quietly: a missing <code>-y</code>, a <code>url</code> where the client reads <code>serverUrl</code>, or an <code>npx</code> that a GUI cannot see on <code>PATH</code> looks like a client bug and is usually the config. mcp-doctor checks the file against the client that will load it (Claude, Cursor, VS Code, Windsurf, Codex, Gemini CLI, Zed, and more), rewrites it for the client you actually use, and opens a real initialize handshake so you can see the failure. The live playground checks a paste in the request and then drops it.</p>
+          <p class="desc">MCP configs fail quietly: a missing <code>-y</code>, a <code>url</code> where the client reads <code>serverUrl</code>, or an <code>npx</code> that a GUI cannot see on <code>PATH</code> looks like a client bug and is usually the config. mcp-doctor checks the file against the client that will load it (Claude, Cursor, VS Code, Windsurf, Codex, Gemini CLI, Zed, and more), rewrites it for the client you actually use, and opens a real initialize handshake so you can see the failure. CLI, MCP server, and live playground share one library; 193 tests. The playground checks a paste in the request and then drops it.</p>
           <ul class="stack" aria-label="Tech stack"><li>TypeScript</li><li>MCP</li><li>CLI</li><li>Cloudflare Workers</li></ul>
           <div class="links">
             <a class="btn sm primary" href="https://mcp-doctor.kfairley9999.workers.dev" target="_blank" rel="noopener">Try it live <span aria-hidden="true">↗</span><span class="sr"> (mcp-doctor playground, opens in a new tab)</span></a>
@@ -261,11 +261,23 @@
           <div class="card-top"><span class="tag">Multi-agent</span><span class="live">Live demo</span></div>
           <h3>agent-crew</h3>
           <p class="sub">Multi-agent research desk</p>
-          <p class="desc">Planner, researcher, writer, and critic agents share a blackboard; you watch each handoff stream in live. The controls live outside the model: a deterministic check rejects citations to sources that were never retrieved, the critic loop is capped, and a token/dollar budget is checked before and after every model call.</p>
+          <p class="desc">Planner, researcher, writer, and critic agents share a blackboard; you watch each handoff stream in live. The controls live outside the model: a deterministic check rejects citations to sources that were never retrieved, the critic loop is capped, and a token/dollar budget is checked before and after every model call. 34 unit tests plus Playwright end-to-end tests; the public demo runs scripted agents and spends no API key.</p>
           <ul class="stack" aria-label="Tech stack"><li>TypeScript</li><li>Cloudflare Workers</li><li>React</li><li>Hono</li><li>SSE</li></ul>
           <div class="links">
             <a class="btn sm primary" href="https://agent-crew.kfairley9999.workers.dev" target="_blank" rel="noopener">Try it live <span aria-hidden="true">↗</span><span class="sr"> (agent-crew, opens in a new tab)</span></a>
             <a class="btn sm secondary" href="https://github.com/kfairley9999/agent-crew" target="_blank" rel="noopener">Code<span class="sr"> for agent-crew</span></a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-top"><span class="tag">Grounded chat</span><span class="live">Live demo</span></div>
+          <h3>Build-A-Bot Engine</h3>
+          <p class="sub">AI lead assistant for small service businesses</p>
+          <p class="desc">One script tag adds a chat assistant to a business&rsquo;s site. The model sees only that business&rsquo;s facts, replies are checked against them before they&rsquo;re shown, and a deterministic state machine asks the owner&rsquo;s qualifying questions and collects contact details. Owners get alerts and a private lead dashboard. Multi-tenant on Cloudflare Workers, D1, and Workers AI, with rate limits and per-tenant allowed origins; 54 tests. The demo business is fictional; the AI is real.</p>
+          <ul class="stack" aria-label="Tech stack"><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>Workers AI</li><li>Vitest</li></ul>
+          <div class="links">
+            <a class="btn sm primary" href="https://kfairley9999.github.io/build-a-bot-engine/" target="_blank" rel="noopener">Try it live <span aria-hidden="true">↗</span><span class="sr"> (Build-A-Bot Engine demo, opens in a new tab)</span></a>
+            <a class="btn sm secondary" href="https://github.com/kfairley9999/build-a-bot-engine" target="_blank" rel="noopener">Code<span class="sr"> for Build-A-Bot Engine</span></a>
           </div>
         </article>
 
@@ -297,7 +309,7 @@
           <div class="card-top"><span class="tag">Agents</span></div>
           <h3>mini-agent</h3>
           <p class="sub">Tool-calling agent with self-check &amp; eval harness</p>
-          <p class="desc">A provider-agnostic agent loop (OpenAI-compatible: Groq, Gemini, OpenAI) with calculator, sandboxed Python, and web-search tools, a step budget, a required self-check, and rate-limit-aware retries. Scored 14/15 (93.3%) on a 15-task eval with automated checkers; the published failure analysis shows the self-check accepting an off-by-one answer, motivating a re-execution verifier.</p>
+          <p class="desc">A provider-agnostic agent loop (OpenAI-compatible: Groq, Gemini, OpenAI) with calculator, sandboxed Python, and web-search tools, a step budget, a required self-check, and rate-limit-aware retries. Scored 14/15 (93.3%) on a 15-task eval with automated checkers; the published failure analysis shows the self-check accepting an off-by-one answer, motivating a re-execution verifier. 78 tests; runs offline with a mock policy.</p>
           <ul class="stack" aria-label="Tech stack"><li>Python</li><li>pytest</li><li>Groq</li><li>Gemini</li></ul>
           <div class="links">
             <a class="btn sm secondary" href="https://github.com/kfairley9999/mini-agent" target="_blank" rel="noopener">Code<span class="sr"> for mini-agent</span></a>
@@ -343,7 +355,7 @@
           <div class="card-top"><span class="tag">ML systems</span></div>
           <h3>fast-tokenizer</h3>
           <p class="sub">Byte-level BPE tokenizer</p>
-          <p class="desc">Rust tokenizer with Python bindings. Exact GPT-2 token parity with tiktoken on 905,180 tokens; about 2.5× tiktoken's single-thread speed from Python, and 155.7 MB/s with 4 threads.</p>
+          <p class="desc">Rust tokenizer with Python bindings. Exact GPT-2 token parity with tiktoken on 905,180 tokens; 2.1&ndash;2.5× tiktoken's single-thread speed from Python across measured runs, and up to 155.7 MB/s with 4 threads.</p>
           <ul class="stack" aria-label="Tech stack"><li>Rust</li><li>Python</li><li>PyO3</li><li>rayon</li></ul>
           <div class="links">
             <a class="btn sm secondary" href="https://github.com/kfairley9999/fast-tokenizer" target="_blank" rel="noopener">Code<span class="sr"> for fast-tokenizer</span></a>
@@ -354,8 +366,8 @@
           <div class="feature-body">
             <div class="card-top"><span class="tag">Data &amp; analytics</span><span class="live">Live demo</span></div>
             <h3>U.S. Economic Indicators Dashboard</h3>
-            <p class="sub">Daily-refreshed macro dashboard on FRED data</p>
-            <p class="desc">A Python pipeline pulls 11 FRED series every morning in GitHub Actions and derives the signals economists watch: a real-time Sahm-rule recession indicator, yield-curve inversion spells since 1976, SAAR GDP growth, and the real policy rate. Growth rates are matched on the calendar, so the cancelled October 2025 CPI and household-survey releases can't skew a year-over-year comparison. The phone-first site charts every series with recession shading and 1Y–Max ranges.</p>
+            <p class="sub">Macro dashboard on FRED data</p>
+            <p class="desc">A Python pipeline pulls 11 FRED series in GitHub Actions and derives the signals economists watch: a real-time Sahm-rule recession indicator, yield-curve inversion spells since 1976, SAAR GDP growth, and the real policy rate. Growth rates are matched on the calendar, so the cancelled October 2025 CPI and household-survey releases can't skew a year-over-year comparison. The phone-first site charts every series with recession shading and 1Y–Max ranges.</p>
             <ul class="stack" aria-label="Tech stack"><li>Python</li><li>pandas</li><li>pytest</li><li>GitHub Actions</li><li>Chart.js</li><li>FRED API</li></ul>
             <div class="links">
               <a class="btn sm primary" href="https://kfairley9999.github.io/us-economic-dashboard/" target="_blank" rel="noopener">Try it live <span aria-hidden="true">↗</span><span class="sr"> (U.S. Economic Indicators Dashboard, opens in a new tab)</span></a>
@@ -451,9 +463,8 @@
         </li>
       </ol>
       <div class="edu reveal">
-        <h3>Certifications &amp; education</h3>
+        <h3>Education</h3>
         <ul>
-          <li><strong>CompTIA A+</strong> — earned 2014 · The Hope Project, Washington, DC</li>
           <li><strong>Job Readiness &amp; Professional Development</strong> — Chrysalis, Los Angeles, CA · 2024</li>
           <li><strong>High School Diploma</strong> — James Irwin Charter, Colorado Springs, CO</li>
           <li><strong>Volunteer:</strong> Hospital Volunteer, Good Samaritan Hospital, Los Angeles, CA · 2025</li>
